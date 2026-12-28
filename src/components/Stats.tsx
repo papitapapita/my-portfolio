@@ -1,57 +1,26 @@
-"use client";
+interface StatsProps {
+  title: string;
+  stats: { value: string; label: string }[];
+}
 
-import CountUp from "react-countup";
-
-const stats = [
-  {
-    num: 5,
-    text: "Years of experience",
-  },
-  {
-    num: 10,
-    text: "Projects completed",
-  },
-  {
-    num: 6,
-    text: "Technologies Mastered",
-  },
-  {
-    num: 500,
-    text: "Code commits",
-  },
-];
-
-export function Stats() {
+export function Stats({ title, stats }: StatsProps) {
   return (
-    <section className="container mx-auto pt-4 pb-12 xl:pt-0 xl:pb-0">
-      <div className="">
-        <div className="flex flex-wrap gap-6 max-w-[80vw] mx-auto xl:max-w-none">
-          {stats.map((stat, index) => {
-            return (
-              <div
-                className="flex-1 flex gap-4 items-center justify-center xl:justify-start"
-                key={index}
-              >
-                <CountUp
-                  end={stat.num}
-                  duration={5}
-                  delay={2}
-                  className="text-4xl xl:text-6xl font-extrabold"
-                />
-                <p
-                  className={`${
-                    stat.text.length < 15
-                      ? "max-w-[100px]"
-                      : "max-w-[150px]"
-                  } leading-snug text-white/80`}
-                >
-                  {stat.text}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+    <section
+      aria-label={title}
+      className="container mx-auto px-6 xl:px-8 pt-4 pb-12"
+    >
+      <dl className="grid grid-cols-2 xl:grid-cols-4 gap-x-6 gap-y-8">
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col-reverse justify-end">
+            <dt className="leading-snug text-white/80 max-w-[200px]">
+              {stat.label}
+            </dt>
+            <dd className="text-3xl sm:text-4xl xl:text-5xl font-extrabold whitespace-nowrap leading-tight">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

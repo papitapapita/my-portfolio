@@ -1,48 +1,28 @@
-import Link from "next/link";
-import {
-  FaGithub,
-  FaLinkedin,
-  FaYoutube,
-  //FaTwitter,
-} from "react-icons/fa";
-
-interface SocialsProps {
-  containerStyles: string;
-  iconStyles: string;
-}
+import { FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
+import { gitHub, linkedIn, youTube } from "@/content/site";
 
 const socialMedia = [
-  { path: "https://github.com/papitapapita", icon: <FaGithub /> },
-  {
-    path: "https://www.linkedin.com/in/jonathan-olivos/",
-    icon: <FaLinkedin />,
-  },
-  {
-    path: "https://www.youtube.com/@JonathanDev-j2p",
-    icon: <FaYoutube />,
-  },
-  //{ path: "", icon: <FaTwitter /> },
+  { name: "GitHub", path: gitHub, icon: <FaGithub aria-hidden="true" /> },
+  { name: "LinkedIn", path: linkedIn, icon: <FaLinkedin aria-hidden="true" /> },
+  { name: "YouTube", path: youTube, icon: <FaYoutube aria-hidden="true" /> },
 ];
 
-export function Socials({
-  containerStyles,
-  iconStyles,
-}: SocialsProps) {
+export function Socials({ newTab }: { newTab: string }) {
   return (
-    <div className={containerStyles}>
-      {socialMedia.map((socialMedia, index) => {
-        return (
-          <Link
-            href={socialMedia.path}
-            key={index}
-            className={iconStyles}
+    <ul className="flex gap-6 justify-center xl:justify-start">
+      {socialMedia.map((social) => (
+        <li key={social.name}>
+          <a
+            href={social.path}
+            aria-label={`${social.name} ${newTab}`}
+            className="w-11 h-11 border border-accent rounded-full flex justify-center items-center text-accent hover:bg-accent hover:text-primary transition-colors duration-200"
             target="_blank"
             rel="noopener noreferrer"
           >
-            {socialMedia.icon}
-          </Link>
-        );
-      })}
-    </div>
+            {social.icon}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }

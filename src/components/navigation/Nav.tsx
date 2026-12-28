@@ -1,44 +1,49 @@
 "use client";
 
-import { Button } from "../ui/button";
-import { TransitionLink } from "./TransitionLink";
-import { usePathname } from "next/navigation";
-import { linkButtons } from "@/data/navLinks";
 import clsx from "clsx";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { linkedIn } from "@/content/site";
+import { Button } from "../ui/button";
+import { isActive, type NavLink } from "./navLinks";
 
-export function Nav() {
+interface NavProps {
+  links: NavLink[];
+  label: string;
+  hire: string;
+  newTab: string;
+}
+
+export function Nav({ links, label, hire, newTab }: NavProps) {
   const pathname = usePathname();
   return (
-    <nav
-      className="flex place-items-center gap-8 hover"
-      aria-label="Main navigation"
-    >
-      {linkButtons.map((link) =>
-        link.external ? (
-          <Button asChild key={link.path}>
-            <a
-              href={link.path}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="capitalize"
-            >
-              {link.name}
-            </a>
-          </Button>
-        ) : (
-          <TransitionLink
+    <nav className="flex place-items-center gap-8" aria-label={label}>
+      {links.map((link) => {
+        const active = isActive(link, pathname);
+        return (
+          <Link
             href={link.path}
             key={link.path}
+            aria-current={active ? "page" : undefined}
             className={clsx(
-              "capitalize font-medium hover:text-accent transition-all",
-              link.path === pathname &&
-                "border-b-2 border-accent text-accent"
+              "font-medium hover:text-accent transition-colors",
+              active && "border-b-2 border-accent text-accent"
             )}
           >
             {link.name}
-          </TransitionLink>
-        )
-      )}
+          </Link>
+        );
+      })}
+      <Button asChild>
+        <a
+          href={linkedIn}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${hire}: LinkedIn ${newTab}`}
+        >
+          {hire}
+        </a>
+      </Button>
     </nav>
   );
 }

@@ -1,91 +1,50 @@
 # Portfolio – Jonathan Olivos
 
-A modern portfolio built with cutting-edge web technologies to showcase my work, services, and resume.
+Personal portfolio in English and Spanish, built as a static site.
+
+**Live site:** https://jonathanolivos.dev
 
 ## Tech Stack
 
-- **Next.js** – Full-stack React framework
+- **Next.js 15** (App Router, static export) and **React 19**
+- **TypeScript**
+- **Tailwind CSS 4** and **shadcn/ui** components
+- **Formspree** for the contact form
 
-- **React.js** – UI library
-
-- **TypeScript** – Strongly typed JavaScript
-
-- **TailwindCSS** – Utility-first CSS framework
-
-- **shadcn/ui** – Reusable, accessible UI components
-
-- **Framer Motion** – Smooth animations and transitions
-
-## Features & Sections
-
-### General Layout
-
-- The whole layout features framer motion animations. Both for the page itself and a stairs animation every time we change from page.
-- The navbar holds responsiveness for desktop and mobile. In Desktop it is a regular nav and for mobile it is a dropdown menu
-
-### Home
-
-- Introduction with a call-to-action.
-- Downloadable CV with Social media buttons.
-- An animated circle around a picture
-- Counters of years of experiences, projects, tecnologies and commits
-
-### Resume
-
-- Professional background
-- Skills and experiences
-- About me
-
-### Work
-
-- Showcase of selected projects
-- Links to live demos and repositories
-
-### Services
-
-- List of services I provide (web development, backend solutions, etc.)
-
-### Contact
-
-- Contact form with validation
-
-## Project Structure
+## Structure
 
 ```bash
-├── app/ # Next.js App Router pages
-├── components/ # Reusable components
-├── config/ # Config files
-├── contexts/ # Context providers
-├── data/ # App's reusable data
-├── hooks/ # custom hooks
-├── types/ # Typescript types and interfaces
-└── lib/ # Helper functions
+src/
+├── app/
+│   ├── (en)/       # English routes: /, /resume, /work, ...
+│   ├── (es)/es/    # Spanish routes: /es, /es/resume, ...
+│   ├── sitemap.ts
+│   └── robots.ts
+├── content/        # All texts (en.ts, es.ts), links and page metadata
+├── views/          # One component per page, shared by both languages
+├── components/     # Navigation, form and UI components
+└── fonts/          # Self-hosted JetBrains Mono
 ```
 
-## Live Demo
+To change a text, edit it in both `src/content/en.ts` and `src/content/es.ts`.
+TypeScript reports an error if one language is missing a text.
 
-[View Portfolio](https://www.jonathanolivos.lat/)
+The resumes are `public/Jonathan_Olivos_CV.pdf` (English) and
+`public/Jonathan_Olivos_CV_ES.pdf` (Spanish).
 
-## Installation & Setup
+## Development
 
 ```bash
-# Clone repo
-
-git clone https://github.com/papitapapita/my-portfolio.git
-
-# Enter project folder
-
-cd my-portfolio
-
-# Install dependencies
-
 npm install
-
-# Run development server
-
 npm run dev
+npm run lint
+npm run build   # writes the site to /out
 ```
 
-📜 License
+## Deployment
 
-This project is licensed under the MIT License.
+Vercel builds and publishes the site on every push to `main`.
+
+## License
+
+MIT

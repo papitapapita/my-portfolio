@@ -107,7 +107,7 @@
     @apply leading-loose bg-background text-foreground;
   }
   .h1 {
-    @apply text-[48px] xl:text-[80px] leading-[1.1] font-semibold;
+    @apply text-[40px] sm:text-[48px] xl:text-[72px] leading-[1.1] font-semibold;
   }
   .h2 {
     @apply text-[36px] xl:text-[48px] leading-[1.1] font-semibold;
@@ -117,5 +117,60 @@
   }
   .text-outline {
     -webkit-text-stroke: 1px var(--outline-color, #fff);
+  }
+}
+
+/* Page change: the stairs clear the screen in 0.4s and the page fades in
+   underneath, so the content is readable in under half a second. */
+@keyframes stair-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes photo-ring {
+  0% {
+    stroke-dasharray: 15 120 25 25;
+    transform: rotate(120deg);
+  }
+  50% {
+    stroke-dasharray: 16 25 92 72;
+  }
+  100% {
+    stroke-dasharray: 4 250 22 22;
+    transform: rotate(360deg);
+  }
+}
+
+.stair {
+  animation: stair-out 0.25s ease-in-out both;
+}
+.page-enter {
+  animation: page-in 0.3s ease-out;
+}
+.photo-ring {
+  stroke-dasharray: 16 25 92 72;
+  transform-origin: center;
+  animation: photo-ring 20s ease-in-out infinite alternate;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stairs {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
